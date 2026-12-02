@@ -55,6 +55,16 @@ const project = (slug: string, teaser: string, reel: string, reelSmall: string):
 
 export const WORK_CATEGORIES: WorkCategory[] = [
     {
+        id: "mobile-app",
+        label: "Mobile App",
+        name: "Mobile app",
+        intro: "iOS and Android apps, from first flows to the screens a developer can build from.",
+        soon: "Our mobile app case studies are being written up.",
+        projects: [
+            project("paramount-students", "Interactive showcase of an iOS and Android study abroad app: one profile, 322 screens and a 154-variable design system.", "paramount-students-reel.mp4", "paramount-students-preview.mp4")
+        ]
+    },
+    {
         id: "website-design",
         label: "Website Design",
         name: "Website",
@@ -66,16 +76,6 @@ export const WORK_CATEGORIES: WorkCategory[] = [
             project("mdrn-blk", "Skatewear e-commerce homepage, rebuilt for desktop, iPad and mobile around a sticker-bombed design system.", "mdrn-blk-website-reel.mp4", "mdrn-blk-website-preview.mp4"),
             project("naturally-white", "Eight-page teeth-whitening website built around one job: getting the visitor to book.", "naturally-white-website-reel.mp4", "naturally-white-website-reel-sm.mp4"),
             project("tuit-luxury-candle", "Luxury candle storefront with a calm, slow-burn design system for three screen sizes.", "tuit-candle-website-reel.mp4", "tuit-candle-website-preview.mp4")
-        ]
-    },
-    {
-        id: "mobile-app",
-        label: "Mobile App",
-        name: "Mobile app",
-        intro: "iOS and Android apps, from first flows to the screens a developer can build from.",
-        soon: "Our mobile app case studies are being written up.",
-        projects: [
-            project("paramount-students", "Interactive showcase of an iOS and Android study abroad app: one profile, 322 screens and a 154-variable design system.", "paramount-students-reel.mp4", "paramount-students-preview.mp4")
         ]
     },
     {
