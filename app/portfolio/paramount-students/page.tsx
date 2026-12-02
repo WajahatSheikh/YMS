@@ -114,7 +114,7 @@ const Phone = ({ src, alt, width, height, className = "", priority = false }: { 
 const STAGE_TONE: Record<string, string> = { blue: "#D6E6F5", green: "#D1FADF", orange: "#FEF0C7", yellow: "#F8D65A", red: "#FEE4E2", ink: "#191C1C" };
 
 export default function ParamountStudentsShowcase() {
-    const { hero, stats, reel, flows, wall, process, structure, system, components, walkthrough, closing } = PS;
+    const { hero, stats, reel, flows, wall, process, structure, system, components, boards, walkthrough, closing } = PS;
 
     // Three rows of the wall, tiles dealt out in turn so neighbours differ.
     const rows = [0, 1, 2].map((r) => WALL.filter((_, i) => i % 3 === r));
@@ -405,13 +405,33 @@ export default function ParamountStudentsShowcase() {
                         </div>
                         <p className={s.boardCaption}>{components.caption}</p>
                     </div>
-                    <div className={s.iconCard} data-rise>
-                        <Image src={components.icons.src} alt={components.icons.alt} width={components.icons.width} height={components.icons.height} sizes="(max-width: 991px) 92vw, 960px" />
-                    </div>
                 </div>
             </section>
 
-            {/* ───────────── 08 · Walkthrough ───────────── */}
+            {/* ───────────── 08 · The screens (full-size boards) ───────────── */}
+            <section className={s.band} data-ground="cream">
+                <div className={s.wrap}>
+                    <ChapterHead no={boards.no} label={boards.label} title={boards.title} body={boards.body} />
+                    <ol className={s.boards}>
+                        {boards.items.map((b) => (
+                            <li key={b.src} data-rise>
+                                <figure className={s.boardFig}>
+                                    <div className={s.boardFrame}>
+                                        <Image src={b.src} alt={b.alt} width={b.width} height={b.height} sizes="(max-width: 991px) 92vw, 1500px" quality={90} />
+                                    </div>
+                                    <figcaption>
+                                        <span>{b.no}</span>
+                                        <b>{b.name}</b>
+                                        {b.caption}
+                                    </figcaption>
+                                </figure>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            </section>
+
+            {/* ───────────── 09 · Walkthrough ───────────── */}
             <section className={s.band} data-ground="ink">
                 <div className={s.wrap}>
                     <ChapterHead no={walkthrough.no} label={walkthrough.label} title={walkthrough.title} body={walkthrough.body} />

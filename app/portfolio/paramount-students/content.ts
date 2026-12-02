@@ -235,12 +235,57 @@ export const PS = {
         title: "Every piece is a component, *every state drawn.*",
         body: "Application and verification passes, program cards, the tab bar, inputs, toasts, switches, the student ID. Each one is built once and bound to the same variables.",
         caption: "64 component sets · 327 variants · every one bound to the same 154 variables",
-        board: { src: `${IMG}/ps-components-board.webp`, alt: "Component board: application pass, verification pass, buttons, inputs, program and university cards, tab bar, toasts, switches, OTP boxes and the student ID card", width: 1024, height: 630 },
-        icons: { src: `${IMG}/ps-icons.webp`, alt: "Icon set: navigation, actions and status icons in one consistent line style", width: 1024, height: 591 }
+        board: { src: `${IMG}/ps-board-components.webp`, alt: "Component board: application pass, verification pass, buttons, inputs, program and university cards, tab bar, toasts, switches, OTP boxes and the student ID card", width: 2400, height: 1499 }
+    },
+
+    // The design file's own presentation boards, exported at 2x and shown at full size.
+    boards: {
+        no: "08",
+        label: "The screens",
+        title: "The boards, *at full size.*",
+        body: "The presentation boards from the design file, exported at twice the size, so every label and every state can be read.",
+        items: [
+            {
+                no: "01",
+                name: "Main",
+                caption: "Home at the centre, with search and filters on the left and the profile set-up on the right.",
+                src: `${IMG}/ps-board-main.webp`,
+                alt: "Main board: the Home screen at the centre, search results and the filter sheet on the left, and the profile set-up, About you, Review and send and Profile sent screens on the right",
+                width: 2400,
+                height: 1999
+            },
+            {
+                no: "02",
+                name: "Browse programs, Saved, Virtual tour",
+                caption: "Browse programs, your feed, saved programs with compare, and the campus tour with its map.",
+                src: `${IMG}/ps-board-browse-saved-tour.webp`,
+                alt: "Board of app screens: a program list for Arts and Design, the Your feed sheet, saved programs with a side-by-side compare screen, and the Campus tour progress and map screens",
+                width: 2400,
+                height: 2967
+            },
+            {
+                no: "03",
+                name: "Course and apply",
+                caption: "A program page, the requirements check, fees, a two-step application and the application pass.",
+                src: `${IMG}/ps-board-course-apply.webp`,
+                alt: "Course and apply board: the BSc Computer Science program page, the requirements check, the fees tab, apply step one with documents, apply step two with the fee note, and the application tracker",
+                width: 2400,
+                height: 2963
+            },
+            {
+                no: "04",
+                name: "Store artwork",
+                caption: "One profile to find, apply to and get into university, at home or abroad.",
+                src: `${IMG}/ps-board-store-banner.webp`,
+                alt: "Store artwork: a student smiling at a laptop with application cards for an offer, an action needed and an in-review application, beside the headline Your next university is one tap away and the app on a phone",
+                width: 2400,
+                height: 1433
+            }
+        ]
     },
 
     walkthrough: {
-        no: "08",
+        no: "09",
         label: "Walkthrough",
         title: "The seven flows, *as a film.*",
         body: "The same flows, recorded as a walkthrough with chapters. Jump to any one.",

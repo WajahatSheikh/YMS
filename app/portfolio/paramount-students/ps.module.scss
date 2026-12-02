@@ -1147,13 +1147,36 @@ $mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 
 .boardCaption { @extend %mono; margin-top: 22px; text-align: center; color: var(--muted); }
 
-.iconCard {
-    max-width: 960px;
-    margin: clamp(40px, 5vw, 72px) auto 0;
+
+// ── The full-size boards ─────────────────────────────────────────────────────
+.boards {
+    display: grid;
+    gap: clamp(48px, 7vw, 120px);
+    list-style: none;
+}
+
+.boardFig { display: grid; gap: 22px; }
+
+.boardFrame {
     overflow: hidden;
     border: 1.5px solid rgba(25, 28, 28, 0.1);
-    border-radius: 26px;
+    border-radius: clamp(18px, 2.4vw, 36px);
     background: #ffffff;
+    box-shadow: 0 40px 80px rgba(25, 28, 28, 0.14);
+}
+
+.boardFig figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    max-width: 72ch;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--muted);
+
+    span { @extend %mono; padding: 4px 10px; border-radius: 999px; background: $yellow; color: $ink; font-weight: 600; }
+    b { color: var(--ink); font-weight: 700; }
 }
 
 // ── Closing ──────────────────────────────────────────────────────────────────
