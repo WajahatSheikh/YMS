@@ -3,6 +3,7 @@ import { GME } from "@/app/portfolio/global-minds-education/content";
 import { NW } from "@/app/portfolio/naturally-white/content";
 import { TUIT } from "@/app/portfolio/tuit-luxury-candle/content";
 import { SS } from "@/app/portfolio/squat-smart/content";
+import { PS } from "@/app/portfolio/paramount-students/content";
 
 // The real, art-directed case studies, with the tags used to pick "next".
 // Each case study ends on a related one: a study that shares at least
@@ -22,6 +23,16 @@ export interface CaseStudyCard {
 }
 
 export const CASE_STUDIES: readonly CaseStudyCard[] = [
+    {
+        slug: PS.slug,
+        path: PS.path,
+        client: PS.client,
+        category: PS.category,
+        year: PS.year,
+        tags: ["Education", "Mobile app", "iOS", "Android", "Design system"],
+        image: "/assets/images/work/paramount-students/ps-next-card.webp",
+        imageAlt: "Paramount Students app on two phones held in hands, around the Paramount Students logo on a yellow ground"
+    },
     {
         slug: SS.slug,
         path: SS.path,
@@ -73,6 +84,15 @@ export const CASE_STUDIES: readonly CaseStudyCard[] = [
         imageAlt: "Naturally White website on an iPad resting on a teal ribbed sculpture"
     }
 ];
+
+/** Case studies as link cards, for the proof block on the commercial pages. */
+export const proofLinks = () =>
+    CASE_STUDIES.map((study) => ({
+        title: study.client,
+        label: study.year,
+        text: `${study.category} · ${study.tags.slice(0, 3).join(" · ")}`,
+        href: study.path
+    }));
 
 const MIN_SHARED = 2;
 

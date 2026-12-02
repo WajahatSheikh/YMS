@@ -7,6 +7,7 @@ import { NW } from "@/app/portfolio/naturally-white/content";
 import { MB } from "@/app/portfolio/mdrn-blk/content";
 import { GME } from "@/app/portfolio/global-minds-education/content";
 import { SS } from "@/app/portfolio/squat-smart/content";
+import { PS } from "@/app/portfolio/paramount-students/content";
 
 // /llms.txt — a plain-text map of the site for AI assistants and answer
 // engines (format: https://llmstxt.org). Built from the same data files as the
@@ -34,6 +35,7 @@ export function GET() {
         link("Home", "/", "overview, services, selected work, testimonials, process, pricing, team and FAQ."),
         link("Design subscription", "/design-subscription", "what the subscription includes and how it compares to hiring in-house or freelancers."),
         link("Pricing", "/pricing", `${PRICE_LABEL}/month subscription or fixed-scope projects from ${fixed}.`),
+        link("MVP cost calculator", "/tools/mvp-cost-calculator", `estimate what an MVP costs: months of the ${PRICE_LABEL}/month team, or a fixed-scope project from ${fixed}.`),
         link("Services", "/services", "every capability, with a page for each."),
         link("Book a call", "/book-a-call", "free 30-minute discovery call: pick a time on the calendar."),
         link("Process", "/process", "the first eight weeks and the weekly sprint with a Friday demo."),
@@ -51,6 +53,7 @@ export function GET() {
         link(`${MB.client}: ${MB.category.toLowerCase()} design`, MB.path, MB.seoDescription),
         link(`${SS.client}: ${SS.category.toLowerCase()} design`, SS.path, SS.seoDescription),
         link(`${GME.client}: ${GME.category.toLowerCase()} design`, GME.path, GME.seoDescription),
+        link(`${PS.client}: ${PS.category.toLowerCase()} showcase`, PS.path, PS.seoDescription),
         "",
         "## FAQ",
         "",

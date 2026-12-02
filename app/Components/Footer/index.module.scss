@@ -215,6 +215,19 @@
     text-transform: none;
 }
 
+// Body/S, a step brighter than the copy above it. <address> is italic by
+// default, so the style is reset.
+.address {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-weight: var(--fw-regular);
+    font-size: var(--text-sm);
+    line-height: var(--lh-22);
+    color: var(--text-secondary);
+    text-transform: none;
+}
+
 .column {
     display: flex;
     flex-direction: column;

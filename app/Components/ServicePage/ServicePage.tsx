@@ -248,7 +248,7 @@ const ServicePageView = ({ service, page }: { service: Service; page: ServicePag
 
                         {page.proof?.caseStudies && (
                             <ul className={style.studies} data-rise-group>
-                                {CASE_STUDIES.map((study) => (
+                                {(Array.isArray(page.proof.caseStudies) ? CASE_STUDIES.filter((s) => (page.proof!.caseStudies as string[]).includes(s.slug)) : CASE_STUDIES).map((study) => (
                                     <li key={study.slug} data-rise-item>
                                         <Link className={style.study} href={study.path}>
                                             <span className={style.studyImg}>

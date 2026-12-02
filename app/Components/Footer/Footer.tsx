@@ -28,6 +28,7 @@ const EXPLORE = [
     { label: "Design subscription", href: "/design-subscription" },
     { label: "Services", href: "/services" },
     { label: "Pricing", href: "/pricing" },
+    { label: "MVP cost calculator", href: "/tools/mvp-cost-calculator" },
     { label: "Process", href: "/process" },
     { label: "FAQ", href: "/faq" }
 ];
@@ -96,6 +97,7 @@ const Footer = () => (
                         A full product team on one monthly subscription. Design, engineering and QA — from first
                         sketch to launch day.
                     </p>
+                    <address className={style.address}>{SITE.address}</address>
                 </div>
 
                 <nav className={style.column} aria-label="Explore">

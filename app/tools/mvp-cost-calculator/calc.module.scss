@@ -1,0 +1,139 @@
+@import "../../styles/abstract/variables";
+@import "../../styles/abstract/mixins";
+
+// The calculator card. Same column, gutter and surface language as the other
+// inner-page blocks. min-height/align-items undo the global `section` rule.
+
+.block {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 0;
+    padding: var(--space-10) var(--gutter);
+}
+
+.card {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: clamp(24px, 4vw, 48px);
+    border: var(--border-thin) solid var(--border-default);
+    border-radius: 28px;
+    background: var(--bg-raised);
+}
+
+.title {
+    font-size: clamp(26px, 3vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.modes {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 4px;
+    border: var(--border-thin) solid var(--border-default);
+    border-radius: 999px;
+
+    button {
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        transition: background 0.25s ease, color 0.25s ease;
+
+        &[aria-pressed="true"] { background: var(--bg-brand); color: var(--text-on-brand); }
+        &:hover:not([aria-pressed="true"]) { color: var(--text-primary); }
+        &:focus-visible { outline: 3px solid var(--border-focus); outline-offset: 3px; }
+    }
+}
+
+.panel { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.label { font-size: 16px; color: var(--text-secondary); }
+
+.range {
+    width: 100%;
+    accent-color: var(--bg-brand);
+    height: 28px;
+    cursor: pointer;
+
+    &:focus-visible { outline: 3px solid var(--border-focus); outline-offset: 4px; border-radius: 8px; }
+}
+
+.ticks {
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 4px;
+    margin-top: -8px;
+    font-size: 13px;
+    color: var(--text-tertiary);
+
+    span[data-on] { color: var(--text-brand-raised); font-weight: 700; }
+}
+
+.result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 16px;
+    margin-top: var(--space-2, 8px);
+}
+
+.figure {
+    font-size: clamp(44px, 7vw, 88px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.unit { font-size: 16px; color: var(--text-secondary); }
+
+.facts {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+
+    li {
+        position: relative;
+        padding-left: 26px;
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--text-secondary);
+    }
+    li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.55em;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--bg-brand);
+    }
+}
+
+.cta {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    padding: 16px 28px;
+    border-radius: 999px;
+    background: var(--bg-brand);
+    color: var(--text-on-brand);
+    font-weight: 700;
+    font-size: 17px;
+    transition: translate 0.35s ease, background 0.25s ease;
+
+    &:hover { background: var(--text-brand-raised); translate: 0 -2px; }
+    &:focus-visible { outline: 3px solid var(--border-focus); outline-offset: 4px; }
+}
+
+.note { font-size: 14px; color: var(--text-tertiary); }

@@ -79,9 +79,9 @@ export const SERVICES: Service[] = [
         headline: "Mobile apps built for one thumb and zero patience",
         summary: "Mobile app design agency for iOS and Android: apps designed and built by one team, from onboarding and user flows to App Store launch.",
         seo: {
-            title: "Mobile app design and development studio",
+            title: "Mobile app design agency for startups",
             description:
-                "iOS and Android apps designed and built by one team, from onboarding and user flows to cross-platform development and App Store launch."
+                "Mobile app design agency and development studio for iOS and Android: one team from user flows to App Store launch. From $3,999/month."
         },
         label: "iOS & Android",
         description:

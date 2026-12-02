@@ -6,14 +6,18 @@
 // the page says, and leave it alone for a redeploy or a styling tweak.
 
 export const PAGE_UPDATED: Record<string, string> = {
-    "/": "2026-11-18",
-    "/design-subscription": "2026-11-18",
-    "/pricing": "2026-11-18",
+    "/": "2026-12-02",
+    "/design-subscription": "2026-12-02",
+    "/pricing": "2026-12-02",
+    "/tools/mvp-cost-calculator": "2026-12-02",
     "/book-a-call": "2026-11-15",
     "/process": "2026-11-18",
     "/team": "2026-11-18",
-    "/faq": "2026-11-18",
-    "/services": "2026-11-18"
+    "/faq": "2026-12-02",
+    "/services": "2026-11-18",
+    // Edited on their own: new title / proof blocks.
+    "/services/mobile-app": "2026-12-02",
+    "/services/product-design": "2026-12-02"
 };
 
 /** Service pages share one date unless a page is edited on its own. */

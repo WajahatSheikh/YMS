@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.scss";
 import Wrapper from "./Components/Wrapper/Wrapper";
@@ -24,20 +23,25 @@ const stackSans = localFont({
     ]
 });
 
-const geist = Geist({
+// Geist and Geist Mono are self-hosted too (variable fonts, Latin subset, about
+// 27 KB and 30 KB, SIL Open Font License). They used to come from
+// next/font/google, which downloads the files during `next build`; when Google
+// Fonts hiccuped, the whole production build failed (deployment fa0e637). Local
+// files cannot fail that way. Same weight range as before (100-900).
+const geist = localFont({
     variable: "--font-geist",
-    subsets: ["latin"],
-    display: "swap"
+    display: "swap",
+    src: [{ path: "./fonts/Geist-Variable.woff2", weight: "100 900", style: "normal" }]
 });
 
 // Not preloaded: the mono face is only used for small labels below the first
 // screen. Preloading it made its file compete with the CSS on slow phones and
 // delayed the first paint; it now loads when a label first needs it.
-const geistMono = Geist_Mono({
+const geistMono = localFont({
     variable: "--font-geist-mono",
-    subsets: ["latin"],
     display: "swap",
-    preload: false
+    preload: false,
+    src: [{ path: "./fonts/GeistMono-Variable.woff2", weight: "100 900", style: "normal" }]
 });
 
 // The pre-redesign faces (IBM Plex Mono/Sans, Inter, Inter Tight) are no longer

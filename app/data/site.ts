@@ -25,6 +25,9 @@ export const SITE = {
 
     email: EMAIL,
 
+    // Studio address, shown in the footer (left column).
+    address: "1S283 Ingersoll Ln, Villa Park, IL, 60181",
+
     // Every "Book a call" goes here. A Calendly link opens in the on-page
     // booking modal (app/Components/BookingModal); anything else is a plain link.
     bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || "https://calendly.com/yourmomstudio-agency/discovery-call",

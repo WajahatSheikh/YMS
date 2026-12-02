@@ -7,6 +7,7 @@ import { NW } from "./portfolio/naturally-white/content";
 import { MB } from "./portfolio/mdrn-blk/content";
 import { GME } from "./portfolio/global-minds-education/content";
 import { SS } from "./portfolio/squat-smart/content";
+import { PS } from "./portfolio/paramount-students/content";
 
 // /sitemap.xml — only pages meant to rank.
 //
@@ -18,37 +19,51 @@ import { SS } from "./portfolio/squat-smart/content";
 // The rest are placeholder projects, marked noindex (see
 // app/portfolio/[slug]/page.tsx). Add each one here when it is replaced with a
 // real case study.
-const CASE_STUDIES = [SS, GME, MB, TUIT, NW].map((study) => ({ path: study.path, lastModified: study.published }));
-const PAGES: { path: string; priority: number }[] = [
-    { path: "/design-subscription", priority: 0.9 },
-    { path: "/services", priority: 0.9 },
-    { path: "/pricing", priority: 0.9 },
-    { path: "/book-a-call", priority: 0.8 },
-    { path: "/process", priority: 0.7 },
-    { path: "/team", priority: 0.6 },
-    { path: "/faq", priority: 0.6 }
+// Each case study lists its share image (image sitemap) and, where it has films,
+// the video (video sitemap), so Google Images and Video can find them.
+const CASE_STUDIES = [PS, SS, GME, MB, TUIT, NW].map((study) => ({ path: study.path, lastModified: study.published, image: study.og.src }));
+const VIDEOS: Record<string, NonNullable<MetadataRoute.Sitemap[number]["videos"]>> = {
+    [PS.path]: [
+        {
+            title: "Paramount Students app showreel",
+            description: "A one-minute film of the Paramount Students iOS and Android app: the problem, the six stages of the project and the screens.",
+            thumbnail_loc: absoluteUrl(PS.reel.video.poster),
+            content_loc: absoluteUrl(PS.reel.video.src),
+            duration: 63
+        },
+        {
+            title: "Paramount Students app walkthrough",
+            description: "Seven flows of the Paramount Students app as a walkthrough: sign up, sign in, browse programs, universities, chat, profile and virtual tour.",
+            thumbnail_loc: absoluteUrl(PS.walkthrough.video.poster),
+            content_loc: absoluteUrl(PS.walkthrough.video.src),
+            duration: 49
+        }
+    ]
+};
+
+// <changefreq> and <priority> are ignored by Google, so the sitemap leaves them
+// out; the only signals it carries are the URL and its real <lastmod>.
+const PAGES: { path: string }[] = [
+    { path: "/design-subscription" },
+    { path: "/services" },
+    { path: "/pricing" },
+    { path: "/tools/mvp-cost-calculator" },
+    { path: "/book-a-call" },
+    { path: "/process" },
+    { path: "/team" },
+    { path: "/faq" }
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return [
-        { url: SITE.url, lastModified: PAGE_UPDATED["/"], changeFrequency: "monthly", priority: 1 },
-        ...PAGES.map((page) => ({
-            url: absoluteUrl(page.path),
-            lastModified: PAGE_UPDATED[page.path],
-            changeFrequency: "monthly" as const,
-            priority: page.priority
-        })),
-        ...SERVICES.map((service) => ({
-            url: absoluteUrl(serviceHref(service)),
-            lastModified: SERVICES_UPDATED,
-            changeFrequency: "monthly" as const,
-            priority: 0.8
-        })),
+        { url: SITE.url, lastModified: PAGE_UPDATED["/"] },
+        ...PAGES.map((page) => ({ url: absoluteUrl(page.path), lastModified: PAGE_UPDATED[page.path] })),
+        ...SERVICES.map((service) => ({ url: absoluteUrl(serviceHref(service)), lastModified: PAGE_UPDATED[serviceHref(service)] ?? SERVICES_UPDATED })),
         ...CASE_STUDIES.map((study) => ({
             url: absoluteUrl(study.path),
             lastModified: study.lastModified,
-            changeFrequency: "yearly" as const,
-            priority: 0.7
+            images: [absoluteUrl(study.image)],
+            ...(VIDEOS[study.path] ? { videos: VIDEOS[study.path] } : {})
         }))
     ];
 }

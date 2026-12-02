@@ -16,7 +16,7 @@ export interface ServicePage {
     fit: string[];
     faqs: { question: string; answer: string }[];
     /** Proof to show: a testimonial by client name, and/or our website case studies. */
-    proof?: { testimonial?: string; caseStudies?: boolean };
+    proof?: { testimonial?: string; caseStudies?: boolean | string[] };
 }
 
 export const SERVICE_PAGES: Record<string, ServicePage> = {
@@ -58,7 +58,8 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
                 question: "How soon do we see screens?",
                 answer: "Working design in week one, and a clickable flow on staging by the end of week two. After that, a live demo every Friday."
             }
-        ]
+        ],
+        proof: { caseStudies: ["paramount-students", "global-minds-education"] }
     },
 
     websites: {
@@ -142,7 +143,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
                 answer: "We can, on the same subscription: updates, new OS versions, crash fixes and new features. Or we hand over the code and docs to your team."
             }
         ],
-        proof: { testimonial: "Suhail Sajid Panjwani" }
+        proof: { testimonial: "Suhail Sajid Panjwani", caseStudies: ["paramount-students"] }
     },
 
     "saas-products": {

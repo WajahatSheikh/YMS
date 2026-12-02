@@ -74,7 +74,9 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         name: "Mobile app",
         intro: "iOS and Android apps, from first flows to the screens a developer can build from.",
         soon: "Our mobile app case studies are being written up.",
-        projects: []
+        projects: [
+            project("paramount-students", "Interactive showcase of an iOS and Android study abroad app: one profile, 322 screens and a 154-variable design system.", "paramount-students-reel.mp4", "paramount-students-preview.mp4")
+        ]
     },
     {
         id: "branding",

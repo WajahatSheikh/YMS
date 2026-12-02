@@ -118,7 +118,7 @@ const useHiddenOnScrollDown = () => {
 // Case studies with their own art direction (their grounds change down the
 // page). Their header floats: no band, light pills that read on any ground,
 // and it steps aside on scroll down.
-const FLOATING_CASE_STUDIES = ["/portfolio/tuit-luxury-candle", "/portfolio/naturally-white", "/portfolio/mdrn-blk", "/portfolio/global-minds-education", "/portfolio/squat-smart"];
+const FLOATING_CASE_STUDIES = ["/portfolio/tuit-luxury-candle", "/portfolio/naturally-white", "/portfolio/mdrn-blk", "/portfolio/global-minds-education", "/portfolio/squat-smart", "/portfolio/paramount-students"];
 
 // ── Portfolio header — back arrow + Book a Call ───────────────────────────────
 // Dark island, like the placeholder case-study pages under it — or, with

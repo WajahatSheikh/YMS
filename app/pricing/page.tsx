@@ -1,5 +1,6 @@
 import PageHero from "@/app/Components/PageHero/PageHero";
 import { LinkGrid, PlanCards } from "@/app/Components/PageBlocks/PageBlocks";
+import { proofLinks } from "@/app/data/caseStudies";
 import Package from "@/app/Components/Package/Package";
 import FAQSection from "@/app/Components/FAQ/FAQSection";
 import PageSchema from "@/app/Components/Seo/PageSchema";
@@ -17,13 +18,21 @@ const TITLE = `Pricing: design & dev team from ${PRICE_LABEL}/month`;
 const DESCRIPTION = `A full product team for ${PRICE_LABEL}/month: design, frontend, backend, QA and a technical PM. Pause or cancel anytime. Fixed-scope projects from ${FIXED_LABEL}.`;
 const CRUMBS = [{ name: "Pricing", path: PATH }];
 const FAQS = faqsByTopic("Pricing", "Ownership");
+const PRICE = Number(PRICE_LABEL.replace(/[^0-9]/g, ""));
 
 export const metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
 export default function PricingPage() {
     return (
         <main id="main">
-            <PageSchema path={PATH} title={TITLE} description={DESCRIPTION} crumbs={CRUMBS} faqs={FAQS} />
+            <PageSchema
+                path={PATH}
+                title={TITLE}
+                description={DESCRIPTION}
+                crumbs={CRUMBS}
+                faqs={FAQS}
+                offer={{ name: "Product team subscription", description: "A full product team (design, frontend, backend, QA and a technical PM) on a monthly subscription. Pause or cancel anytime.", price: PRICE, perMonth: true }}
+            />
             <PageHero
                 eyebrow="Pricing"
                 title="One flat monthly price for your whole product team"
@@ -68,9 +77,15 @@ export default function PricingPage() {
                         label: "7 services",
                         text: "Product design, websites, mobile apps, SaaS, web systems, 2D game design and brand identity, each on its own page.",
                         href: "/services"
+                    },
+                    {
+                        title: "MVP cost calculator",
+                        text: "Estimate an MVP with our real prices: months of the team, or a fixed scope from the price above.",
+                        href: "/tools/mvp-cost-calculator"
                     }
                 ]}
             />
+            <LinkGrid eyebrow="Recent work" title="What a subscription has produced" links={proofLinks()} />
             <FAQSection faqs={FAQS} title="Pricing questions, answered straight." />
         </main>
     );

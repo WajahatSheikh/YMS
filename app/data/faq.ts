@@ -95,6 +95,42 @@ export const FAQS: Faq[] = [
         topic: "Process",
         answer:
             "Yes. A design system is part of product design here: components, tokens and usage rules, built in Figma and handed over dev-ready, so your team can add screens without redesigning the basics."
+    },
+    {
+        question: "Is a design subscription the same as unlimited design?",
+        topic: "Pricing",
+        answer:
+            "No. A YourMomStudio subscription is a product team, not a request queue: design, frontend, backend, QA and a technical PM work on your product every week on a sprint cadence. You set the agenda each Monday and see it live every Friday. It suits products where the work keeps coming."
+    },
+    {
+        question: "How much does a design subscription cost?",
+        topic: "Pricing",
+        answer:
+            "Our subscription is $3,999 a month for a full product team: design, frontend, backend, QA and a technical PM. It can be paused or cancelled any time. If you need defined deliverables instead, fixed-scope projects start from $1,299. Book a free 30-minute call and we will say which fits."
+    },
+    {
+        question: "How is a design subscription different from a retainer?",
+        topic: "Pricing",
+        answer:
+            "A subscription is one flat monthly price for a team, with no scoped quote per project. You can pause between funding rounds or cancel any time from your side, with no renegotiation or ramp-up fee. You own every file and repository from day one."
+    },
+    {
+        question: "Can I hire a whole product team by the month?",
+        topic: "Team",
+        answer:
+            "Yes. For $3,999 a month you get design, frontend, backend, QA and a technical PM working on your product every week, with a live demo every Friday. There is no hiring or notice period, and you can pause or cancel any time. You work with the same five people in a shared Slack channel."
+    },
+    {
+        question: "Can I get website design on a subscription?",
+        topic: "Pricing",
+        answer:
+            "Yes. Websites are part of the $3,999 monthly subscription, designed and built by the same team, on Webflow, Framer or custom code. If you only need one site with fixed deliverables, a fixed-scope website project starts from $1,299. You own the design and code either way."
+    },
+    {
+        question: "What is the difference between design as a service and a product team subscription?",
+        topic: "Team",
+        answer:
+            "Design as a service usually means ongoing design work for a monthly fee. Our subscription goes further: the same team that designs also builds, with frontend, backend, QA and a technical PM, so what you approve in Figma is what ships. You own everything we make."
     }
 ];
 
