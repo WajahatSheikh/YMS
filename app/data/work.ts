@@ -18,8 +18,10 @@ export interface WorkProject {
     image: string;
     imageAlt: string;
     /** 1280 × 880 reel for hover / in-view preview; `reelSmall` (640 × 440) on phones. */
-    reel: string;
-    reelSmall: string;
+    reel?: string;
+    reelSmall?: string;
+    /** A project with a reel and a card but no case study page yet: the card does not link and says "Coming soon". */
+    soon?: boolean;
 }
 
 export interface WorkCategory {
@@ -84,7 +86,50 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         name: "Branding",
         intro: "Identities, logos and the visual systems that carry them across product and marketing.",
         soon: "Our branding case studies are being written up.",
-        projects: []
+        projects: [
+            {
+                // From the owner's portfolio: the same card, reel and wording.
+                slug: "global-minds-brand",
+                path: "",
+                title: "Global Minds Education",
+                category: "Logo and brand identity",
+                year: "2024",
+                teaser: "Four learners, one mark. Logo, colour, type, stationery and social posts for an online degree provider, redrawn when Global Learners became Global Minds.",
+                image: "/assets/images/work/global-minds-brand/global-minds-brand-card.webp",
+                imageAlt: "Global Minds Education brand identity: the pinwheel mark, wordmark and colour palette on navy",
+                reel: `${REELS}/global-minds-brand-reel.mp4`,
+                reelSmall: `${REELS}/global-minds-brand-preview.mp4`,
+                soon: true
+            },
+            {
+                // From the owner's portfolio: the same card, reel and wording.
+                slug: "a-mothers-luv",
+                path: "",
+                title: "A Mother’s Luv",
+                category: "Logo and branding",
+                year: "",
+                teaser: "A line-art mark for a skin and hair care brand. Logo and identity for A Mother’s Luv, a skin and hair care line: a gold line-art mark, a warm palette, and packaging for jars, bottles, boxes and stationery.",
+                image: "/assets/images/work/a-mothers-luv/a-mothers-luv-card.webp",
+                imageAlt: "A Mother’s Luv branding: a model holding the jar inside an arch, the gold line-art mark in a tagline ring, and the brand palette",
+                reel: `${REELS}/a-mothers-luv-reel.mp4`,
+                reelSmall: `${REELS}/a-mothers-luv-preview.mp4`,
+                soon: true
+            },
+            {
+                // From the owner's portfolio: the same card, reel and wording.
+                slug: "omix-technologies",
+                path: "",
+                title: "OMIX Technologies",
+                category: "Logo and branding",
+                year: "2017",
+                teaser: "A cell-cluster mark for a biotech startup. Logo for OMIX Technologies, a biotech startup working on regenerative medicine: a sphere of connected cells, with orange, white, green and blue versions.",
+                image: "/assets/images/work/omix-technologies/omix-technologies-card.webp",
+                imageAlt: "OMIX Technologies branding: the orange cell-cluster mark under a microscope lens, the wordmark and the brand palette",
+                reel: `${REELS}/omix-technologies-reel.mp4`,
+                reelSmall: `${REELS}/omix-technologies-preview.mp4`,
+                soon: true
+            }
+        ]
     },
     {
         id: "saas-product",
@@ -92,7 +137,44 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         name: "SaaS product",
         intro: "Dashboards and web apps for startups, designed around the workflows people repeat every day.",
         soon: "Our SaaS product case studies are being written up.",
-        projects: []
+        projects: [
+            {
+                // From the owner's portfolio: the same card, reel and wording. (Paramount Students is not repeated here: it is already under Mobile App.)
+                slug: "goalytics",
+                path: "",
+                title: "Goalytics",
+                category: "AI OKR platform",
+                year: "2024 to now",
+                teaser: "Build your OKR strategy with AI. An AI-powered OKR platform, designed from the first user story to a production-ready system.",
+                image: "/assets/images/work/goalytics/goalytics-card.webp",
+                imageAlt: "Goalytics OKR intelligence logo on a tablet screen",
+                reel: `${REELS}/goalytics-reel.mp4`,
+                reelSmall: `${REELS}/goalytics-preview.mp4`,
+                soon: true
+            },
+            {
+                slug: "dp-world",
+                path: "",
+                title: "DP World ConnectiveOne",
+                category: "Multi-tenant management system",
+                year: "2025 to 2026",
+                teaser: "One design system behind two admin apps. A back office for an employee super-app: one design system behind a Super Admin and a Tenant Admin, across 526 screens.",
+                image: "/assets/images/work/dp-world/dp-world-card.webp",
+                imageAlt: "DP World ConnectiveOne user management dashboard on a desktop monitor",
+                soon: true
+            },
+            {
+                slug: "university-and-school-portals",
+                path: "",
+                title: "University and high school portals",
+                category: "Admissions and verification portals",
+                year: "2022 to 2024",
+                teaser: "The other two sides of Paramount Students: universities receive applications and send decisions, and high schools verify a student’s documents once.",
+                image: "/assets/images/work/university-and-school-portals/university-and-school-portals-card.webp",
+                imageAlt: "The Paramount Students portal sign-in screen beside a photo of a university campus",
+                soon: true
+            }
+        ]
     },
     {
         id: "game-design",
@@ -100,8 +182,38 @@ export const WORK_CATEGORIES: WorkCategory[] = [
         name: "Game design",
         intro: "Learning and casual games, from game loop and levels to the interface around them.",
         soon: "Our game design case studies are being written up.",
-        projects: []
+        projects: [
+            {
+                // From the owner's portfolio ("MUSE learning games"): the same card, reel and wording.
+                slug: "muse-learning-games",
+                path: "",
+                title: "MUSE learning games",
+                category: "Educational games",
+                year: "2017 to 2020",
+                teaser: "The school curriculum, turned into games. More than 25 award-winning educational games for MUSE, a learning app for children from kindergarten to grade 5.",
+                image: "/assets/images/work/muse-learning-games/muse-learning-games-card.webp",
+                imageAlt: "MUSE learning games: a school timetable whose lessons turn into game title screens, under the headline The school curriculum, turned into games",
+                reel: `${REELS}/muse-learning-games-reel.mp4`,
+                reelSmall: `${REELS}/muse-learning-games-preview.mp4`,
+                soon: true
+            },
+            {
+                // One MUSE game on its own card, from the owner's portfolio ("Flutter Word"): same wording and reel.
+                slug: "flutter-word",
+                path: "",
+                title: "Flutter Word",
+                category: "Game design",
+                year: "",
+                teaser: "Birds carry words up the sky. A word game for MUSE: birds rise from the bottom of the screen carrying words, and the player taps the right one. Title, play, settings and score screens, with the buttons, baskets and birds behind them.",
+                image: "/assets/images/work/flutter-word/flutter-word-card.webp",
+                imageAlt: "Flutter Word: the game title screen on an iPad, with two square birds beside the logo and a Play button, over a wall of game screens",
+                reel: `${REELS}/flutter-word-reel.mp4`,
+                reelSmall: `${REELS}/flutter-word-preview.mp4`,
+                soon: true
+            }
+        ]
     }
 ];
 
-export const WORK_COUNT = WORK_CATEGORIES.reduce((n, c) => n + c.projects.length, 0);
+// The headline count is case studies you can open; a "coming soon" card is not one yet.
+export const WORK_COUNT = WORK_CATEGORIES.reduce((n, c) => n + c.projects.filter((p) => !p.soon).length, 0);

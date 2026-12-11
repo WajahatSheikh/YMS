@@ -41,13 +41,18 @@ let stopCurrent: (() => void) | null = null;
 
 const WorkCard = ({ project, index, featured, active }: { project: WorkProject; index: number; featured: boolean; active: boolean }) => {
     const videoRef = useRef<HTMLVideoElement>(null);
-    const cardRef = useRef<HTMLAnchorElement>(null);
+    const cardRef = useRef<HTMLElement>(null);
+    const soon = !!project.soon;
+    // A card without a case study page is a plain block (focusable, so keyboard users get the reel too), not a link.
+    const Tag = (soon ? "div" : "a") as React.ElementType;
     const [playing, setPlaying] = useState(false);
 
     const start = () => {
         const video = videoRef.current;
         if (!video || !canPlay()) return;
-        if (!video.src) video.src = window.matchMedia("(max-width: 767px)").matches ? project.reelSmall : project.reel;
+        const src = window.matchMedia("(max-width: 767px)").matches ? project.reelSmall : project.reel;
+        if (!video.src && src) video.src = src;
+        if (!video.src) return;
         video.muted = true;
         if (stopCurrent && stopCurrent !== stop) stopCurrent();
         stopCurrent = stop;
@@ -79,12 +84,10 @@ const WorkCard = ({ project, index, featured, active }: { project: WorkProject; 
     const fine = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     return (
-        <a
+        <Tag
             ref={cardRef}
             className={`${style.card} ${featured ? style.cardFeatured : ""}`}
-            href={project.path}
-            data-transition
-            data-transition-label={project.title}
+            {...(soon ? { tabIndex: 0 } : { href: project.path, "data-transition": true, "data-transition-label": project.title })}
             onPointerEnter={() => fine() && start()}
             onPointerLeave={() => fine() && stop()}
             onFocus={start}
@@ -98,20 +101,22 @@ const WorkCard = ({ project, index, featured, active }: { project: WorkProject; 
                     height={1375}
                     sizes={featured ? "(max-width: 767px) 92vw, 62vw" : "(max-width: 767px) 92vw, 44vw"}
                 />
-                <video
-                    ref={videoRef}
-                    className={`${style.reel} ${playing ? style.reelOn : ""}`}
-                    muted
-                    loop
-                    playsInline
-                    preload="none"
-                    tabIndex={-1}
-                    aria-hidden="true"
-                    onPlaying={() => setPlaying(true)}
-                />
+                {project.reel && (
+                    <video
+                        ref={videoRef}
+                        className={`${style.reel} ${playing ? style.reelOn : ""}`}
+                        muted
+                        loop
+                        playsInline
+                        preload="none"
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        onPlaying={() => setPlaying(true)}
+                    />
+                )}
                 <span className={style.thumbCta} aria-hidden="true">
-                    View case study
-                    <Arrow />
+                    {soon ? "Coming soon" : "View case study"}
+                    {!soon && <Arrow />}
                 </span>
             </figure>
             <div className={style.cardBody}>
@@ -120,14 +125,18 @@ const WorkCard = ({ project, index, featured, active }: { project: WorkProject; 
                     <h3 className={style.cardTitle}>{project.title}</h3>
                     <p className={style.cardTeaser}>{project.teaser}</p>
                     <p className={style.cardMeta}>
-                        {project.category} · {project.year}
+                        {project.category}
+                        {project.year && ` · ${project.year}`}
+                        {soon && " · Case study coming soon"}
                     </p>
                 </div>
-                <span className={style.cardArrow} aria-hidden="true">
-                    <Arrow />
-                </span>
+                {!soon && (
+                    <span className={style.cardArrow} aria-hidden="true">
+                        <Arrow />
+                    </span>
+                )}
             </div>
-        </a>
+        </Tag>
     );
 };
 
