@@ -239,7 +239,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
             {
                 slug: "7up-collection-reel-1",
                 path: "",
-                title: "The UP Collection, reel 1",
+                title: "The 7UP Collection, reel 1",
                 category: "Brand reel · 9:16",
                 year: "",
                 teaser: "A vertical reel for Sapphire West x 7UP: a model in the green and white collection, cut to the beat.",
@@ -252,7 +252,7 @@ export const WORK_CATEGORIES: WorkCategory[] = [
             {
                 slug: "7up-collection-reel-2",
                 path: "",
-                title: "The UP Collection, reel 2",
+                title: "The 7UP Collection, reel 2",
                 category: "Brand reel · 9:16",
                 year: "",
                 teaser: "The second vertical reel for Sapphire West x 7UP, made to run next to the first.",
