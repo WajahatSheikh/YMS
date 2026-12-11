@@ -79,6 +79,12 @@ const ICONS: Record<string, React.ReactNode> = {
             <path {...p} d="M8 10v3M6.5 11.5h3M15.5 11h.01M17.5 12.5h.01" />
         </svg>
     ),
+    "video-editing": (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect {...p} x="3" y="5.5" width="13" height="13" rx="2.6" />
+            <path {...p} d="M16 10.5l5-3v9l-5-3" />
+        </svg>
+    ),
     "brand-identity": (
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path {...p} d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3Z" />

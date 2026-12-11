@@ -74,8 +74,8 @@ export default function PricingPage() {
                 links={[
                     {
                         title: "All services",
-                        label: "7 services",
-                        text: "Product design, websites, mobile apps, SaaS, web systems, 2D game design and brand identity, each on its own page.",
+                        label: "8 services",
+                        text: "Product design, websites, mobile apps, SaaS, web systems, 2D game design, brand identity and video editing, each on its own page.",
                         href: "/services"
                     },
                     {

@@ -15,7 +15,7 @@ import style from "./index.module.scss";
 // motion it never starts.
 //
 // Every panel is rendered on the server and kept in the HTML (inactive ones
-// `hidden`), so crawlers read all seven services.
+// `hidden`), so crawlers read every service.
 
 const ROTATE_MS = 7000;
 

@@ -17,6 +17,8 @@ export interface ServicePage {
     faqs: { question: string; answer: string }[];
     /** Proof to show: a testimonial by client name, and/or our website case studies. */
     proof?: { testimonial?: string; caseStudies?: boolean | string[] };
+    /** "quote": priced on a call, so the page does not show the subscription price block. */
+    pricing?: "quote";
 }
 
 export const SERVICE_PAGES: Record<string, ServicePage> = {
@@ -107,7 +109,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     "mobile-app": {
         deliverables: [
             { name: "iOS & Android app design", detail: "Native-feeling screens for both stores, designed around one thumb and short sessions." },
-            { name: "Cross-platform development (React Native / Flutter)", detail: "One codebase for iOS and Android, so features ship to both at once." },
+            { name: "Mobile app build: cross-platform development (React Native / Flutter)", detail: "One codebase for iOS and Android, so features ship to both at once." },
             { name: "Onboarding & user flow design", detail: "The first minute in the app, designed so people reach the value before they leave." },
             { name: "App Store & Play Store launch support", detail: "Store listings, screenshots and the review process handled with you." },
             { name: "Push notifications, payments & third-party integrations", detail: "The plumbing that makes an app useful: messages, checkout and the services you rely on." },
@@ -310,5 +312,57 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
             }
         ],
         proof: { testimonial: "Azeem Illyas" }
+    },
+
+    // Content from the studio's video editing proposal (what is included, what is not, how a project runs).
+    "video-editing": {
+        deliverables: [
+            { name: "Reels & Shorts for Instagram, TikTok and YouTube", detail: "A hook in the first second, cuts on the beat and kinetic captions, in 9:16, 4:5 and 1:1 from one edit." },
+            { name: "Podcast editing, with clips from every episode", detail: "Multicam cuts between hosts and guests, audio cleanup, levelling and music, then clips for social." },
+            { name: "YouTube videos, vlogs and long-form edits", detail: "Pacing, captions and titles that keep people watching to the end." },
+            { name: "Ads, commercials and brand launch films", detail: "Cut-downs and ad variations for paid social, TV and YouTube, from one master edit." },
+            { name: "Captions, titles & motion graphics", detail: "Titles, lower thirds, end cards and kinetic captions that match your brand." },
+            { name: "Colour grade, sound mix & platform exports", detail: "A consistent look and clean sound, exported in 9:16, 4:5 and 16:9 and named ready to post." }
+        ],
+        week: [
+            { day: "Mon", title: "Brief and idea", note: "We agree the goal, the audience, the platforms and the feeling. You get a short concept and references." },
+            { day: "Tue", title: "Script and style", note: "A script or shot list, music direction and style frames, so you see the look before the edit starts." },
+            { day: "Wed", title: "First cut", note: "The full edit with motion graphics, captions and sound, shared as a link you can comment on." },
+            { day: "Thu", title: "Feedback", note: "Comments on the exact frame, in two clear feedback rounds." },
+            { day: "Fri", title: "Polish and delivery", note: "Colour grade and sound mix, then exports for every format and platform." }
+        ],
+        fit: [
+            "You post reels or Shorts and want each one edited to land in the first second.",
+            "You run a podcast and want full episodes plus the clips that bring people to them.",
+            "You have footage from an event, a shoot or your phone, and no editor or time to cut it.",
+            "You need one film cut for several platforms: ads, social and YouTube."
+        ],
+        faqs: [
+            {
+                question: "What do you edit?",
+                answer: "Reels and Shorts, podcasts, YouTube videos, ads and commercials, brand and launch films, event and behind-the-scenes edits, and motion graphics and captions."
+            },
+            {
+                question: "Do you shoot the video too?",
+                answer: "We edit footage you already have, from a phone, a studio or a full shoot. Talent, locations and a crew for a shoot are not included, and we ask before using paid music or stock."
+            },
+            {
+                question: "Which formats do you deliver?",
+                answer: "Exports in 9:16, 4:5 and 16:9, plus cut-downs for ads and Shorts, named and ready to post. You also receive all the project files."
+            },
+            {
+                question: "How many rounds of feedback do I get?",
+                answer: "Two clear feedback rounds, with comments on the exact frame. You see a first cut early, so changes are easy to make."
+            },
+            {
+                question: "What do you need from me to start?",
+                answer: "Your footage or a plan for the shoot, your logo, fonts and brand colours, two or three videos you like, and where the video will run with your deadline."
+            },
+            {
+                question: "How is video editing priced?",
+                answer: "Video work is scoped on a free call from the formats, length and number of edits. A single reel moves faster and a campaign takes longer, and your exact plan, timeline and delivery dates follow the call."
+            }
+        ],
+        pricing: "quote"
     }
 };

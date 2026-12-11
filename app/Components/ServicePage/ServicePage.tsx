@@ -266,6 +266,25 @@ const ServicePageView = ({ service, page }: { service: Service; page: ServicePag
             )}
 
             {/* ── Price ── */}
+            {page.pricing === "quote" ? (
+                <section className={style.block} aria-labelledby="price-title">
+                    <div className={style.price} data-rise>
+                        <div className={style.priceMain}>
+                            <p className={style.eyebrow}>How you pay</p>
+                            <h2 id="price-title" className={style.h2}>
+                                Priced on a call
+                            </h2>
+                            <p className={style.priceText}>
+                                {service.title} is scoped from the formats, the length and the number of edits, so we quote it after a free 30-minute call. Your plan, timeline and delivery dates follow the call.
+                            </p>
+                            <Link className={style.textLink} href="/book-a-call">
+                                Book a free 30-minute call
+                                <ArrowIcon />
+                            </Link>
+                        </div>
+                    </div>
+                </section>
+            ) : (
             <section className={style.block} aria-labelledby="price-title">
                 <div className={style.price} data-rise>
                     <div className={style.priceMain}>
@@ -290,6 +309,7 @@ const ServicePageView = ({ service, page }: { service: Service; page: ServicePag
                     </ul>
                 </div>
             </section>
+            )}
 
             <FAQSection faqs={page.faqs.map((faq) => ({ ...faq, topic: "Process" as const }))} title={`Questions about ${name}`} />
 

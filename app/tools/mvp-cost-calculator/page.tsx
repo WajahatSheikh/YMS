@@ -18,12 +18,14 @@ import Calculator from "./Calculator";
 const PATH = "/tools/mvp-cost-calculator";
 const MONTHLY = Number(PRICE_LABEL.replace(/[^0-9]/g, ""));
 const FIXED = `$${FIXED_SCOPE_FROM.toLocaleString("en-US")}`;
-const TITLE = "How much does an MVP cost? Cost calculator";
-const DESCRIPTION = `Estimate your MVP cost with real numbers: ${PRICE_LABEL}/month for a full product team, or fixed-scope projects from ${FIXED}. Pick months or scope.`;
+const TITLE = "MVP cost calculator: what does an MVP cost?";
+const DESCRIPTION = `MVP cost and pricing with real numbers: ${PRICE_LABEL}/month for a full product team, or fixed-scope projects from ${FIXED}. Estimate your MVP budget.`;
 const CRUMBS = [{ name: "MVP cost calculator", path: PATH }];
 
 const WANTED = [
     "How much does an MVP cost?",
+    "How much should I spend on an MVP?",
+    "What is MVP estimation?",
     "How long does it take to build an MVP?",
     "How much does a design subscription cost?",
     "What if I need a one-off project instead?",

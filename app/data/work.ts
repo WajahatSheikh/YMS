@@ -22,6 +22,8 @@ export interface WorkProject {
     reelSmall?: string;
     /** A project with a reel and a card but no case study page yet: the card does not link and says "Coming soon". */
     soon?: boolean;
+    /** A finished film: the card opens it in a player instead of linking to a case study page. */
+    film?: { src: string; portrait: boolean; duration: string };
 }
 
 export interface WorkCategory {
@@ -37,6 +39,7 @@ export interface WorkCategory {
 }
 
 const REELS = "/assets/videos/work";
+const FILMS = "/assets/videos/work/films";
 
 const project = (slug: string, teaser: string, reel: string, reelSmall: string): WorkProject => {
     const study = CASE_STUDIES.find((s) => s.slug === slug);
@@ -212,8 +215,108 @@ export const WORK_CATEGORIES: WorkCategory[] = [
                 soon: true
             }
         ]
+    },
+    {
+        id: "video-editing",
+        label: "Video Editing",
+        name: "Video editing",
+        intro: "Reels, YouTube videos, podcasts and launch films, edited with captions and sound for every platform.",
+        soon: "Our video editing work is being uploaded.",
+        projects: [
+            {
+                slug: "tvc-showreel",
+                path: "",
+                title: "TVC showreel",
+                category: "Commercials · 16:9",
+                year: "",
+                teaser: "Commercials for Daraz, HBL and L'Oréal Professionnel, cut together into one showreel.",
+                image: "/assets/images/work/films/tvc-showreel-card.webp",
+                imageAlt: "A frame from the TVC showreel: a presenter in a suit holds up a glowing logo in an HBL commercial",
+                reel: `${FILMS}/tvc-showreel-reel.mp4`,
+                reelSmall: `${FILMS}/tvc-showreel-preview.mp4`,
+                film: { src: `${FILMS}/tvc-showreel.mp4`, portrait: false, duration: "1:21" }
+            },
+            {
+                slug: "7up-collection-reel-1",
+                path: "",
+                title: "The UP Collection, reel 1",
+                category: "Brand reel · 9:16",
+                year: "",
+                teaser: "A vertical reel for Sapphire West x 7UP: a model in the green and white collection, cut to the beat.",
+                image: "/assets/images/work/films/7up-collection-reel-1-card.webp",
+                imageAlt: "A model in a 7UP bucket hat and green and white top holds up a can of 7UP",
+                reel: `${FILMS}/7up-collection-reel-1-reel.mp4`,
+                reelSmall: `${FILMS}/7up-collection-reel-1-preview.mp4`,
+                film: { src: `${FILMS}/7up-collection-reel-1.mp4`, portrait: true, duration: "0:20" }
+            },
+            {
+                slug: "7up-collection-reel-2",
+                path: "",
+                title: "The UP Collection, reel 2",
+                category: "Brand reel · 9:16",
+                year: "",
+                teaser: "The second vertical reel for Sapphire West x 7UP, made to run next to the first.",
+                image: "/assets/images/work/films/7up-collection-reel-2-card.webp",
+                imageAlt: "A model in a green and white jacket in front of a building, from the second 7UP collection reel",
+                reel: `${FILMS}/7up-collection-reel-2-reel.mp4`,
+                reelSmall: `${FILMS}/7up-collection-reel-2-preview.mp4`,
+                film: { src: `${FILMS}/7up-collection-reel-2.mp4`, portrait: true, duration: "0:20" }
+            },
+            {
+                slug: "russell-peters-bts",
+                path: "",
+                title: "Russell Peters BTS",
+                category: "Behind the scenes · 9:16",
+                year: "",
+                teaser: "A behind-the-scenes edit of Russell Peters, cut for vertical feeds.",
+                image: "/assets/images/work/films/russell-peters-bts-card.webp",
+                imageAlt: "Russell Peters in a black cap and sunglasses, from a behind-the-scenes edit",
+                reel: `${FILMS}/russell-peters-bts-reel.mp4`,
+                reelSmall: `${FILMS}/russell-peters-bts-preview.mp4`,
+                film: { src: `${FILMS}/russell-peters-bts.mp4`, portrait: true, duration: "0:25" }
+            },
+            {
+                slug: "shenzhen-city-of-the-future",
+                path: "",
+                title: "Shenzhen: city of the future",
+                category: "Travel story · 16:9",
+                year: "",
+                teaser: "A narrated short on Shenzhen: skyline footage, captions on every line and a sound mix under the voiceover.",
+                image: "/assets/images/work/films/shenzhen-city-of-the-future-card.webp",
+                imageAlt: "Shenzhen's skyline at night with the caption: and still become one of the safest cities on earth",
+                reel: `${FILMS}/shenzhen-city-of-the-future-reel.mp4`,
+                reelSmall: `${FILMS}/shenzhen-city-of-the-future-preview.mp4`,
+                film: { src: `${FILMS}/shenzhen-city-of-the-future.mp4`, portrait: false, duration: "0:31" }
+            },
+            {
+                slug: "creator-vlog",
+                path: "",
+                title: "Creator vlog",
+                category: "YouTube · 16:9",
+                year: "",
+                teaser: "A vlog cut with kinetic captions, cut-out titles and a punch-in on every beat. Contains strong language.",
+                image: "/assets/images/work/films/creator-vlog-card.webp",
+                imageAlt: "A creator in sunglasses on a lawn with torn-paper style titles and a caption over the footage",
+                reel: `${FILMS}/creator-vlog-reel.mp4`,
+                reelSmall: `${FILMS}/creator-vlog-preview.mp4`,
+                film: { src: `${FILMS}/creator-vlog.mp4`, portrait: false, duration: "0:27" }
+            },
+            {
+                slug: "food-creator-reel",
+                path: "",
+                title: "Food creator reel",
+                category: "Reel · 9:16",
+                year: "",
+                teaser: "A vertical edit of a food creator building and tasting a giant cookie stack, cut tight for Reels and Shorts.",
+                image: "/assets/images/work/films/food-creator-reel-card.webp",
+                imageAlt: "A creator behind a tall stack of chocolate chip cookies on a wooden board",
+                reel: `${FILMS}/food-creator-reel-reel.mp4`,
+                reelSmall: `${FILMS}/food-creator-reel-preview.mp4`,
+                film: { src: `${FILMS}/food-creator-reel.mp4`, portrait: true, duration: "0:18" }
+            }
+        ]
     }
 ];
 
 // The headline count is case studies you can open; a "coming soon" card is not one yet.
-export const WORK_COUNT = WORK_CATEGORIES.reduce((n, c) => n + c.projects.filter((p) => !p.soon).length, 0);
+export const WORK_COUNT = WORK_CATEGORIES.reduce((n, c) => n + c.projects.filter((p) => !p.soon && !p.film).length, 0);

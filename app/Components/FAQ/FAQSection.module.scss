@@ -287,7 +287,8 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
     .topic[aria-pressed="true"] & {
         background: var(--bg-brand);
-        color: var(--text-on-cta);
+        // White on the brand orange is 3.8:1, under AA for 12px text; black is 5.6:1.
+        color: #000000;
     }
 }
 

@@ -127,6 +127,18 @@ export const FAQS: Faq[] = [
             "Yes. Websites are part of the $3,999 monthly subscription, designed and built by the same team, on Webflow, Framer or custom code. If you only need one site with fixed deliverables, a fixed-scope website project starts from $1,299. You own the design and code either way."
     },
     {
+        question: "How much should I spend on an MVP?",
+        topic: "Pricing",
+        answer:
+            "Spend enough to get a working first version in front of real users, then learn from it. With us that is $3,999 for each month the team works on it, so your budget is months multiplied by $3,999. Projects with defined deliverables start from $1,299. We agree scope and a launch date on a free call."
+    },
+    {
+        question: "What is MVP estimation?",
+        topic: "Process",
+        answer:
+            "MVP estimation is working out the scope, time and cost of a first version before you build it. What moves the number is how many screens and flows you need, whether it is web, iOS or Android, integrations such as payments or sign-in, and any admin system. We settle these and a launch date with you on the first call."
+    },
+    {
         question: "What is the difference between design as a service and a product team subscription?",
         topic: "Team",
         answer:

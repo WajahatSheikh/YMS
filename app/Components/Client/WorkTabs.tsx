@@ -18,6 +18,8 @@ import style from "./index.module.scss";
 // Reels load only when first needed, phones get the small version, and nothing
 // plays under reduced motion or Save-Data.
 //
+// Film cards (Video Editing) open the full film in a modal player.
+//
 // Every panel is in the HTML (inactive ones `hidden`), so crawlers and
 // no-script visitors still get every case study link.
 
@@ -29,6 +31,47 @@ const Arrow = () => (
     </svg>
 );
 
+const Play = () => (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8.5 6.4v11.2a.8.8 0 0 0 1.2.7l9-5.6a.8.8 0 0 0 0-1.4l-9-5.6a.8.8 0 0 0-1.2.7Z" />
+    </svg>
+);
+
+// The film player: a native modal <dialog> (Esc closes it, focus returns to the card that opened it).
+const FilmDialog = ({ project, onClose }: { project: WorkProject | null; onClose: () => void }) => {
+    const ref = useRef<HTMLDialogElement>(null);
+    useEffect(() => {
+        const dialog = ref.current;
+        if (!dialog) return;
+        if (project && !dialog.open) dialog.showModal();
+        if (!project && dialog.open) dialog.close();
+    }, [project]);
+    return (
+        <dialog
+            ref={ref}
+            className={style.filmDialog}
+            aria-label={project ? `${project.title}, film` : "Film"}
+            onClose={onClose}
+            onClick={(event) => event.target === ref.current && ref.current?.close()}
+        >
+            {project?.film && (
+                <div className={`${style.filmFrame} ${project.film.portrait ? style.filmPortrait : ""}`}>
+                    <video className={style.filmVideo} src={project.film.src} poster={project.image} controls autoPlay playsInline preload="auto" />
+                    <button type="button" className={style.filmClose} onClick={() => ref.current?.close()} aria-label="Close film">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                        </svg>
+                    </button>
+                    <p className={style.filmCaption}>
+                        <strong>{project.title}</strong>
+                        {project.category}
+                    </p>
+                </div>
+            )}
+        </dialog>
+    );
+};
+
 const canPlay = () => {
     if (typeof window === "undefined") return false;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
@@ -39,12 +82,14 @@ const canPlay = () => {
 // On touch, only one reel plays at a time (the latest card to come into view).
 let stopCurrent: (() => void) | null = null;
 
-const WorkCard = ({ project, index, featured, active }: { project: WorkProject; index: number; featured: boolean; active: boolean }) => {
+const WorkCard = ({ project, index, featured, active, onOpenFilm }: { project: WorkProject; index: number; featured: boolean; active: boolean; onOpenFilm: (project: WorkProject) => void }) => {
     const videoRef = useRef<HTMLVideoElement>(null);
     const cardRef = useRef<HTMLElement>(null);
     const soon = !!project.soon;
+    const isFilm = !!project.film;
     // A card without a case study page is a plain block (focusable, so keyboard users get the reel too), not a link.
-    const Tag = (soon ? "div" : "a") as React.ElementType;
+    // A film card is a button that opens the film in a player.
+    const Tag = (soon || isFilm ? "div" : "a") as React.ElementType;
     const [playing, setPlaying] = useState(false);
 
     const start = () => {
@@ -87,7 +132,23 @@ const WorkCard = ({ project, index, featured, active }: { project: WorkProject; 
         <Tag
             ref={cardRef}
             className={`${style.card} ${featured ? style.cardFeatured : ""}`}
-            {...(soon ? { tabIndex: 0 } : { href: project.path, "data-transition": true, "data-transition-label": project.title })}
+            {...(isFilm
+                ? {
+                      tabIndex: 0,
+                      role: "button",
+                      "aria-haspopup": "dialog",
+                      "aria-label": `Play film: ${project.title}`,
+                      onClick: () => onOpenFilm(project),
+                      onKeyDown: (event: React.KeyboardEvent) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                              event.preventDefault();
+                              onOpenFilm(project);
+                          }
+                      }
+                  }
+                : soon
+                  ? { tabIndex: 0 }
+                  : { href: project.path, "data-transition": true, "data-transition-label": project.title })}
             onPointerEnter={() => fine() && start()}
             onPointerLeave={() => fine() && stop()}
             onFocus={start}
@@ -114,9 +175,9 @@ const WorkCard = ({ project, index, featured, active }: { project: WorkProject; 
                         onPlaying={() => setPlaying(true)}
                     />
                 )}
-                <span className={style.thumbCta} aria-hidden="true">
-                    {soon ? "Coming soon" : "View case study"}
-                    {!soon && <Arrow />}
+                <span className={`${style.thumbCta} ${isFilm ? style.thumbCtaFilm : ""}`} aria-hidden="true">
+                    {soon ? "Coming soon" : isFilm ? `Watch film · ${project.film?.duration}` : "View case study"}
+                    {!soon && (isFilm ? <Play /> : <Arrow />)}
                 </span>
             </figure>
             <div className={style.cardBody}>
@@ -128,11 +189,12 @@ const WorkCard = ({ project, index, featured, active }: { project: WorkProject; 
                         {project.category}
                         {project.year && ` · ${project.year}`}
                         {soon && " · Case study coming soon"}
+                        {isFilm && ` · ${project.film?.duration}`}
                     </p>
                 </div>
                 {!soon && (
                     <span className={style.cardArrow} aria-hidden="true">
-                        <Arrow />
+                        {isFilm ? <Play /> : <Arrow />}
                     </span>
                 )}
             </div>
@@ -180,6 +242,7 @@ const Soon = ({ category, onBrowse }: { category: WorkCategory; onBrowse: () => 
 export default function WorkTabs({ categories }: { categories: WorkCategory[] }) {
     const [active, setActive] = useState(0);
     const [hovered, setHovered] = useState<number | null>(null);
+    const [film, setFilm] = useState<WorkProject | null>(null);
     const listRef = useRef<HTMLDivElement>(null);
     const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -264,7 +327,7 @@ export default function WorkTabs({ categories }: { categories: WorkCategory[] })
                         <ul className={style.grid} data-count={category.projects.length}>
                             {category.projects.map((project, j) => (
                                 <li key={project.slug} className={style.gridItem} style={{ "--i": j } as React.CSSProperties}>
-                                    <WorkCard project={project} index={j} featured={j === 0} active={i === active} />
+                                    <WorkCard project={project} index={j} featured={j === 0} active={i === active} onOpenFilm={setFilm} />
                                 </li>
                             ))}
                         </ul>
@@ -273,6 +336,7 @@ export default function WorkTabs({ categories }: { categories: WorkCategory[] })
                     )}
                 </div>
             ))}
+            <FilmDialog project={film} onClose={() => setFilm(null)} />
         </div>
     );
 }

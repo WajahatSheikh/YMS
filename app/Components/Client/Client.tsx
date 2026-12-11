@@ -1,4 +1,4 @@
-import { WORK_CATEGORIES, WORK_COUNT } from "@/app/data/work";
+import { WORK_CATEGORIES } from "@/app/data/work";
 import WorkTabs from "./WorkTabs";
 import style from "./index.module.scss";
 
@@ -16,10 +16,6 @@ const Client = () => (
                     Case studies
                 </h2>
             </div>
-            <p className={style.headAside}>
-                <span className={style.headCount}>{String(WORK_COUNT).padStart(2, "0")}</span>
-                case studies from brief to build. Pick a type of work, then open one.
-            </p>
         </header>
 
         <WorkTabs categories={WORK_CATEGORIES} />

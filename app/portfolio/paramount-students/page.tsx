@@ -207,7 +207,8 @@ export default function ParamountStudentsShowcase() {
                                 </span>{" "}
                                 <span className={s.titleFor}>{hero.titleFor}</span>
                             </h1>
-                            <p className={s.intro} data-intro>
+                            {/* No data-intro here: fading the LCP paragraph in made phone LCP report a second, later candidate (2.1 s became 3.6 s). */}
+                            <p className={s.intro}>
                                 {hero.intro}
                             </p>
                             <div className={s.heroActions} data-intro>

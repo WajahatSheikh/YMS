@@ -79,16 +79,16 @@ export const SERVICES: Service[] = [
         headline: "Mobile apps built for one thumb and zero patience",
         summary: "Mobile app design agency for iOS and Android: apps designed and built by one team, from onboarding and user flows to App Store launch.",
         seo: {
-            title: "Mobile app design agency for startups",
+            title: "Mobile app design and build for startups",
             description:
-                "Mobile app design agency and development studio for iOS and Android: one team from user flows to App Store launch. From $3,999/month."
+                "Mobile app design agency for iOS and Android: one team designs and builds your app, from user flows to App Store launch. From $3,999/month."
         },
         label: "iOS & Android",
         description:
             "Great apps feel obvious to use, and that takes a lot of work behind the scenes. We design and build mobile apps around how people actually use their phones: one thumb, half a minute, zero patience. From first idea to App Store launch, you get one team that owns the whole thing, so what we design is exactly what ships.",
         tags: [
             "iOS & Android app design",
-            "Cross-platform development (React Native / Flutter)",
+            "Mobile app build: cross-platform development (React Native / Flutter)",
             "Onboarding & user flow design",
             "App Store & Play Store launch support",
             "Push notifications, payments & third-party integrations",
@@ -183,9 +183,9 @@ export const SERVICES: Service[] = [
         headline: "Brand identities your team can actually use",
         summary: "Logo, colour, typography and guidelines that stay consistent across your website, product, social media and print.",
         seo: {
-            title: "Brand identity design for startups",
+            title: "Logo design and brand identity for startups",
             description:
-                "Brand identity design agency for startups: logo and marks, colour and typography, usable brand guidelines, pitch deck and marketing templates."
+                "Logo design and brand identity for startups: logo and marks, colour and typography, usable brand guidelines, pitch deck and marketing templates."
         },
         label: "Brand & Visuals",
         description:
@@ -201,6 +201,32 @@ export const SERVICES: Service[] = [
         video: {
             src: "/assets/videos/services/brand-reel.mp4",
             poster: "/assets/images/services/brand-reel-poster.webp"
+        }
+    },
+    {
+        title: "Video Editing",
+        slug: "video-editing",
+        headline: "Video and reel editing that holds attention past the first second",
+        summary: "Reels, Shorts, YouTube videos, podcasts and launch films, edited with captions, sound and a colour grade, and exported for every platform.",
+        seo: {
+            title: "Video editing and reel editing studio",
+            description:
+                "Video editing and reel editing for brands, creators and podcasts: reels, YouTube videos, ads and launch films, with captions, sound and colour grade."
+        },
+        label: "Reels & Video",
+        description:
+            "Footage from your phone, a studio or a full shoot is only half of a good video. We edit reels and Shorts, podcasts, YouTube videos, commercials and launch films, with the hook, the pacing, the captions and the sound mix that keep people watching, and export each edit for every platform you post on.",
+        tags: [
+            "Reels & Shorts for Instagram, TikTok and YouTube",
+            "Podcast editing, with clips from every episode",
+            "YouTube videos, vlogs and long-form edits",
+            "Ads, commercials and brand launch films",
+            "Captions, titles & motion graphics",
+            "Colour grade, sound mix & platform exports"
+        ],
+        video: {
+            src: "/assets/videos/services/video-editing-reel.mp4",
+            poster: "/assets/images/services/video-editing-reel-poster.webp"
         }
     }
 ];

@@ -416,6 +416,109 @@ $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 }
 
+// Film cards: the call to action stays visible on touch, since there is no hover.
+.thumbCtaFilm {
+    @media (hover: none) {
+        display: inline-flex;
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.card[role="button"] {
+    cursor: pointer;
+}
+
+// The film player (native <dialog>, so Esc and focus return come for free).
+.filmDialog {
+    width: min(94vw, 1180px);
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    overflow: visible;
+
+    &::backdrop {
+        background: rgba(2, 2, 2, 0.86);
+        backdrop-filter: blur(6px);
+    }
+}
+
+.filmFrame {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.filmVideo {
+    display: block;
+    width: 100%;
+    max-height: 82svh;
+    border-radius: var(--radius-2xl);
+    background: #000000;
+    object-fit: contain;
+}
+
+.filmPortrait .filmVideo {
+    width: auto;
+    height: 82svh;
+    max-width: 92vw;
+    aspect-ratio: 9 / 16;
+}
+
+.filmClose {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(2, 2, 2, 0.72);
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+    cursor: pointer;
+    transition: scale 0.3s $ease-out, background 0.3s ease;
+
+    svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    &:hover {
+        scale: 1.08;
+        background: var(--brand-500, #ea580c);
+    }
+
+    &:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 2px;
+    }
+}
+
+.filmCaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.78);
+
+    strong {
+        color: #ffffff;
+        font-weight: var(--fw-medium);
+    }
+}
+
 .cardBody {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
