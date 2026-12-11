@@ -75,6 +75,7 @@ const ServicePageView = ({ service, page }: { service: Service; page: ServicePag
     const path = serviceHref(service);
     const updated = updatedFor(path);
     const name = service.title.toLowerCase();
+    const quote = page.pricing === "quote";
     const testimonial = page.proof?.testimonial ? TESTIMONIALS.find((t) => t.name === page.proof?.testimonial) : undefined;
     const others = SERVICES.filter((other) => other.slug !== service.slug);
 
@@ -108,8 +109,8 @@ const ServicePageView = ({ service, page }: { service: Service; page: ServicePag
                                 <PhoneIcon />
                                 <span>Book a call</span>
                             </a>
-                            <Link className={style.textLink} href="/pricing">
-                                See pricing
+                            <Link className={style.textLink} href={quote ? "/#work" : "/pricing"}>
+                                {quote ? "Watch our films" : "See pricing"}
                                 <ArrowIcon />
                             </Link>
                         </div>
@@ -158,9 +159,9 @@ const ServicePageView = ({ service, page }: { service: Service; page: ServicePag
             <section className={style.week} aria-labelledby="week-title" data-week>
                 <div className={style.weekStage} data-week-stage style={{ "--p": 1 } as React.CSSProperties} data-active="4">
                     <div className={style.weekHead}>
-                        <p className={style.eyebrow}>One sprint, Monday to Friday</p>
+                        <p className={style.eyebrow}>{quote ? "Five steps, brief to delivery" : "One sprint, Monday to Friday"}</p>
                         <h2 id="week-title" className={style.h2}>
-                            A week of {name} with us
+                            {quote ? `How a ${name} project runs` : `A week of ${name} with us`}
                         </h2>
                     </div>
 
@@ -171,7 +172,7 @@ const ServicePageView = ({ service, page }: { service: Service; page: ServicePag
                                     <span className={style.dayDot} />
                                 </span>
                                 <span className={style.dayName}>
-                                    <abbr title={DAY_NAMES[day.day]}>{day.day}</abbr>
+                                    {DAY_NAMES[day.day] ? <abbr title={DAY_NAMES[day.day]}>{day.day}</abbr> : day.day}
                                 </span>
                                 <span className={style.dayBody}>
                                     <span className={style.dayTitle}>{day.title}</span>
@@ -188,8 +189,8 @@ const ServicePageView = ({ service, page }: { service: Service; page: ServicePag
                                 <Image className={style.deployLive} src={service.video.poster} alt="" width={640} height={440} sizes="(max-width: 991px) 92vw, 46vw" />
                             </div>
                             <p className={style.deployStatus}>
-                                <span className={style.statusStaging}>On staging</span>
-                                <span className={style.statusLive}>Friday · live demo</span>
+                                <span className={style.statusStaging}>{quote ? "In review" : "On staging"}</span>
+                                <span className={style.statusLive}>{quote ? "Delivered" : "Friday · live demo"}</span>
                             </p>
                         </div>
                     )}

@@ -11,7 +11,7 @@ export interface ServicePage {
     /** Deliverables, in the same order as the service's `tags`. */
     deliverables: { name: string; detail: string }[];
     /** One sprint week of this service, Monday to Friday. */
-    week: { day: "Mon" | "Tue" | "Wed" | "Thu" | "Fri"; title: string; note: string }[];
+    week: { day: "Mon" | "Tue" | "Wed" | "Thu" | "Fri" | "01" | "02" | "03" | "04" | "05"; title: string; note: string }[];
     /** Situations where this service is the right call. */
     fit: string[];
     faqs: { question: string; answer: string }[];
@@ -325,11 +325,11 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
             { name: "Colour grade, sound mix & platform exports", detail: "A consistent look and clean sound, exported in 9:16, 4:5 and 16:9 and named ready to post." }
         ],
         week: [
-            { day: "Mon", title: "Brief and idea", note: "We agree the goal, the audience, the platforms and the feeling. You get a short concept and references." },
-            { day: "Tue", title: "Script and style", note: "A script or shot list, music direction and style frames, so you see the look before the edit starts." },
-            { day: "Wed", title: "First cut", note: "The full edit with motion graphics, captions and sound, shared as a link you can comment on." },
-            { day: "Thu", title: "Feedback", note: "Comments on the exact frame, in two clear feedback rounds." },
-            { day: "Fri", title: "Polish and delivery", note: "Colour grade and sound mix, then exports for every format and platform." }
+            { day: "01", title: "Brief and idea", note: "We agree the goal, the audience, the platforms and the feeling. You get a short concept and references." },
+            { day: "02", title: "Script and style", note: "A script or shot list, music direction and style frames, so you see the look before the edit starts." },
+            { day: "03", title: "First cut", note: "The full edit with motion graphics, captions and sound, shared as a link you can comment on." },
+            { day: "04", title: "Feedback", note: "Comments on the exact frame, in two clear feedback rounds." },
+            { day: "05", title: "Polish and delivery", note: "Colour grade and sound mix, then exports for every format and platform." }
         ],
         fit: [
             "You post reels or Shorts and want each one edited to land in the first second.",
