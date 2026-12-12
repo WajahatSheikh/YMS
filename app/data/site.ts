@@ -14,7 +14,9 @@ export const SITE = {
     name: "YourMomStudio",
     // Other names people search for us by: schema.org alternateName, which helps
     // Google show "YourMomStudio" (not the domain) as the site name in results.
-    alternateNames: ["Your Mom Studio", "yourmomstudio.com", "YMS"],
+    // "Your Mom's Studio" is how Clutch, Dribbble and some press list us; naming it
+    // here tells Google these are the same company, not two agencies.
+    alternateNames: ["Your Mom Studio", "Your Mom's Studio", "yourmomstudio.com", "YMS"],
     url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://yourmomstudio.com").replace(/\/$/, ""),
     locale: "en_US",
 
@@ -27,6 +29,14 @@ export const SITE = {
 
     // Studio address, shown in the footer (left column).
     address: "1S283 Ingersoll Ln, Villa Park, IL, 60181",
+    // Same address as structured data for the Organization schema.
+    postalAddress: {
+        streetAddress: "1S283 Ingersoll Ln",
+        addressLocality: "Villa Park",
+        addressRegion: "IL",
+        postalCode: "60181",
+        addressCountry: "US"
+    },
 
     // Every "Book a call" goes here. A Calendly link opens in the on-page
     // booking modal (app/Components/BookingModal); anything else is a plain link.
@@ -52,7 +62,11 @@ export const SITE = {
         threads: "https://www.threads.com/@your.momstudio" as string,
         instagram: "https://www.instagram.com/your.momstudio/" as string,
         linkedin: "https://www.linkedin.com/company/yourmomstudio/" as string
-    }
+    },
+
+    // Other public profiles of the same company (listings, directories). Schema
+    // `sameAs` only, not shown in the footer. Real URLs only.
+    profiles: ["https://clutch.co/profile/your-moms-studio", "https://dribbble.com/yourmomstudio"] as string[]
 } as const;
 
 /** The monthly price as shown on the page, e.g. "$3,999" — matches the Service schema. */

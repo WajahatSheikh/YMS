@@ -10,7 +10,7 @@ import { FAQS } from "@/app/data/faq";
 export default function JsonLd() {
     const org = `${SITE.url}/#organization`;
     const website = `${SITE.url}/#website`;
-    const sameAs = Object.values(SITE.social).filter(Boolean);
+    const sameAs = [...Object.values(SITE.social), ...SITE.profiles].filter(Boolean);
 
     const graph = [
         {
@@ -25,6 +25,7 @@ export default function JsonLd() {
             email: SITE.email,
             description: SITE.description,
             ...(sameAs.length ? { sameAs } : {}),
+            address: { "@type": "PostalAddress", ...SITE.postalAddress },
             // Who runs the studio and how to reach it: entity signals Google
             // and AI answer engines use to tie the brand to real people.
             founder: {
