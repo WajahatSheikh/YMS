@@ -48,6 +48,7 @@ export function GET() {
         "",
         "## Case studies",
         "",
+        link("All case studies", "/portfolio", "the index of every case study below."),
         link(`${TUIT.client}: ${TUIT.category.toLowerCase()} design`, TUIT.path, TUIT.seoDescription),
         link(`${NW.client}: ${NW.category.toLowerCase()}`, NW.path, NW.seoDescription),
         link(`${MB.client}: ${MB.category.toLowerCase()} design`, MB.path, MB.seoDescription),

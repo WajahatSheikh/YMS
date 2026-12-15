@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "./data/site";
-import { THEME_COLOR } from "./lib/theme";
+import { DEFAULT_THEME, THEME_COLOR } from "./lib/theme";
 
 // /manifest.webmanifest — name, colours and icons used when the site is added
 // to a home screen, and read by Chrome and Lighthouse. The favicon itself is
@@ -13,8 +13,8 @@ export default function manifest(): MetadataRoute.Manifest {
         description: SITE.description,
         start_url: "/",
         display: "browser",
-        background_color: THEME_COLOR.dark,
-        theme_color: THEME_COLOR.dark,
+        background_color: THEME_COLOR[DEFAULT_THEME],
+        theme_color: THEME_COLOR[DEFAULT_THEME],
         icons: [
             { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
             { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" }

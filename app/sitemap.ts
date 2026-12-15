@@ -45,6 +45,7 @@ const VIDEOS: Record<string, NonNullable<MetadataRoute.Sitemap[number]["videos"]
 // out; the only signals it carries are the URL and its real <lastmod>.
 const PAGES: { path: string }[] = [
     { path: "/design-subscription" },
+    { path: "/portfolio" },
     { path: "/services" },
     { path: "/pricing" },
     { path: "/tools/mvp-cost-calculator" },

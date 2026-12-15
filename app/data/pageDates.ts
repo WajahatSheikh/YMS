@@ -8,6 +8,7 @@
 export const PAGE_UPDATED: Record<string, string> = {
     "/": "2026-12-02",
     "/design-subscription": "2026-12-12",
+    "/portfolio": "2026-12-16",
     "/pricing": "2026-12-12",
     "/tools/mvp-cost-calculator": "2026-12-12",
     "/book-a-call": "2026-11-15",

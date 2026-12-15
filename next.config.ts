@@ -41,6 +41,17 @@ const nextConfig: NextConfig = {
             // year: long enough that a repeat visit never re-checks a 1 MB video
             // (it was `max-age=0`, a revalidation on every play), short enough
             // that a replaced file shows up within days.
+            // Images and icons served straight from /public (logos, SVGs) had no
+            // cache lifetime; a week matches the videos. next/image output is
+            // already cached for a year.
+            {
+                source: "/assets/images/:path*",
+                headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }]
+            },
+            {
+                source: "/icons/:path*",
+                headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }]
+            },
             {
                 source: "/assets/videos/:path*",
                 headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }]

@@ -55,7 +55,7 @@ export const metadata: Metadata = {
 };
 
 const CRUMBS = [
-    { name: "Work", path: "/#work" },
+    { name: "Work", path: "/portfolio" },
     { name: MB.client, path: MB.path }
 ];
 
